@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing but this site's own files may load, and the page may not connect to, or send a form to, anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Convert a street extract - UseGIS</title>
+<meta name="description" content="Turn an SGMJ001 street extract into a short list of street ranges, small enough to email. Everything runs on your computer.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <a href="/"><img class="logo" src="usegis.svg" alt="UseGIS"></a>
+  <h1>Convert a street extract</h1>
+  <p>The SGMJ001 street extract lists every address in a county with its precinct, so the file is often too big to email.
+    This page turns the extract into a short list of street ranges, usually about 1 MB or less.</p>
+  <p class="private"><strong>Everything runs on your computer.</strong> Your file is never uploaded.</p>
+
+  <label id="drop" class="drop">
+    <span class="choose">Choose an SGMJ001 file</span>
+    <span class="hint">or drop one here (.txt or .csv)</span>
+    <input id="file" type="file" accept=".txt,.csv,.tsv">
+  </label>
+
+  <div class="result">
+    <p id="status" role="status"></p>
+    <a id="download" class="button" hidden>Download</a>
+  </div>
+
+  <h2>What's in the new file</h2>
+  <p>Each row is a run of house numbers on one side of a street in one precinct. The columns are the same as in DIMS's
+    Street Detail Full report (300.11), and the file opens in Excel.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th scope="col">Street</th><th scope="col">Type</th><th scope="col">Direction</th><th scope="col">Zip</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Side</th><th scope="col">Precinct</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>JUNIPER</td><td>LN</td><td>--</td><td>95999</td><td>101</td><td>199</td><td>O</td><td>1001</td></tr>
+        <tr><td>JUNIPER</td><td>LN</td><td>--</td><td>95999</td><td>102</td><td>198</td><td>E</td><td>1002</td></tr>
+        <tr><td>PINE</td><td>ST</td><td>N--</td><td>95999</td><td>1</td><td>85</td><td>O</td><td>1001</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Side is O for odd numbers and E for even. Direction is the one before the street's name, then <code>--</code>,
+    then the one after.</p>
+
+  <h2>How to check that nothing is uploaded</h2>
+  <p>Open this page, turn off your Wi-Fi or unplug the network, then convert your file. The page works the same way,
+    because the conversion happens in your browser.</p>
+  <p>For your IT staff: the page's security policy blocks every outside connection, and the
+    <a href="https://github.com/usegis/convert">source code</a> is public.</p>
+
+  <footer>© 2026 UseGIS | <a href="/about">about</a> | <a href="/tools/">tools</a> | <a href="/privacy.html">privacy</a></footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

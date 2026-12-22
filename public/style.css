@@ -1,0 +1,148 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #1b2a5e;
+  --muted: #555;
+  --card: #f6f7fa;
+  --border: #dde1ea;
+  --glow: #1a7eff;
+  --button: #0b62d6;
+  --problem: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161c;
+    --text: #e8ecf5;
+    --muted: #a9b0c2;
+    --card: #1c1f27;
+    --border: #2c303b;
+    --glow: #4d9bff;
+    --problem: #ff9d94;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 40px 16px 24px;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.5 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("grid.svg") center bottom / cover no-repeat;
+  pointer-events: none;
+}
+
+main {
+  max-width: 676px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.logo {
+  display: block;
+  width: 96px;
+  height: auto;
+  margin: 0 auto 24px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 36px 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+p { margin: 8px 0; }
+
+a { color: var(--glow); }
+
+.drop {
+  display: block;
+  margin: 24px 0 16px;
+  padding: 32px 16px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop:hover,
+.drop:focus-within,
+.drop.over { border-color: var(--glow); }
+
+.drop input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choose,
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--button);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.drop .hint {
+  display: block;
+  margin-top: 10px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.button[hidden] { display: none; }
+
+.problem { color: var(--problem); }
+
+.scroll { overflow-x: auto; }
+
+table {
+  border-collapse: collapse;
+  font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+
+th,
+td {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th { background: var(--card); }
+
+footer {
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+footer a { color: inherit; }
+
+@media (max-width: 520px) {
+  main { padding: 20px 16px; }
+}

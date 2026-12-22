@@ -1,0 +1,35 @@
+{
+  "name": "sgmj001-to-dims",
+  "version": "0.1.0",
+  "description": "Turn a county's SGMJ001 street extract into a short list of street ranges, small enough to email",
+  "license": "MIT",
+  "author": "Netpress.com",
+  "homepage": "https://usegis.org/convert",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usegis/convert.git"
+  },
+  "bugs": {
+    "url": "https://github.com/usegis/convert/issues"
+  },
+  "keywords": ["election", "precinct", "street ranges", "sgmj001", "dims", "gis"],
+  "type": "module",
+  "bin": {
+    "sgmj001-to-dims": "bin/sgmj001-to-dims.js"
+  },
+  "files": ["bin", "public/convert.js"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "vitest run --reporter=tree",
+    "lint": "eslint --fix . && html-validate public/",
+    "check": "eslint . && html-validate public/ && vitest run --coverage --reporter=dot"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.11",
+    "eslint": "^10.12.0",
+    "html-validate": "^11.5.6",
+    "neostandard": "^0.14.0",
+    "penultimate": "^0.1.1",
+    "vitest": "^4.1.11"
+  }
+}
