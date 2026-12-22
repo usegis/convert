@@ -23,8 +23,8 @@ That writes `SGMJ001_StreetExtract-ranges.csv` beside the extract. Give a second
 
 ## The new file
 
-Each row is a run of house numbers on one side of a street in one precinct, with the same columns as DIMS's Street
-Detail Full report (300.11):
+Each row is a run of house numbers on one side of a street in one precinct. The file has eight columns from DIMS's
+Street Detail Full report (300.11), the ones an address lookup needs:
 
 ```
 Street,Type,Direction,Zip,From,To,Side,Precinct
